@@ -9,7 +9,7 @@ $$ |  $$ |$$ |  $$ |$$ |  $$ | $$$$$$$  |$$ |     \$$$$$$$ |$$ |$$ |  $$ |
 \__|  \__|\__|  \__|\__|  \__| \_______/ \__|      \_______|\__|\__|  \__|
 ```                                                                      
 
-# Stage 0: Setup and activate the venv, then specify the path for the test scripts to know where to look for modules.
+## Stage 0: Setup and activate the venv, then specify the path for the test scripts to know where to look for modules.
 ```
 python3 -m venv venv 
 source venv/bin/activate
