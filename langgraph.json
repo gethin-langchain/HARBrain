@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "harbrain": "harbrain/graph.py:harbrain_graph"
+  },
+  "env": ".env"
+}
