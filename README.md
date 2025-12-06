@@ -9,6 +9,7 @@ $$ |  $$ |$$ |  $$ |$$ |  $$ | |$$$$$$$  |$$ |     \$$$$$$$ |$$ |$$ |  $$ |
 \__|  \__|\__|  \__|\__|  \__|  \_______/ \__|      \_______|\__|\__|  \__|
 ```                                                                     
 
+# Outlining my build processes
 ## Stage 0: Setup and activate the venv, then specify the path for the test scripts to know where to look for modules.
 ```
 python3 -m venv venv 
@@ -40,6 +41,11 @@ __init__.py - Adding this just to conform with the "norm" package of python to a
 .env - This stores my apikeys (This is not being pushed but im documenting the process to remember)
 **Todo: Reminder to add the group by functions in for Stage 4**
 
+## Stage 4: Adding the example .env file to document, adding more changes to README, and adding the missing group by endpoint/domain functions from the graph.py file, added a newer larger dataset called
+.env.example - This outlines the API keys and environment variables for OpenAI and Langsmith
+harbrain/graph.py - Added the missing functions the group by endpoint and domain and then updated the analysis and summary function nodes to include the group by
+dataset/sample4.har - Larger dataset created up to 50 network requests to test
+tests/generate_har.py - Changed file name to Sample4 and created 50 requests.
 
 # Installing and getting langgraph working
 1. Need to install python packages langgraph and langgraph-cli[inmem]
@@ -218,4 +224,31 @@ Failed to initialize Studio
 Please verify if the API server is running or accessible from the browser.
 
 TypeError: Failed to fetch
+```
+
+6. Missing import domain and endpoint function
+``` 
+Traceback (most recent call last):
+  File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 41, in <module>
+    test_harbrain_graph()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 23, in test_harbrain_graph
+    result = analysis_node(state)
+  File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 90, in analysis_node
+    "by_domain": group_entries_by_domain.invoke({"entries": entries}),
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 605, in invoke
+    return self.run(tool_input, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 931, in run
+    raise error_to_raise
+  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 897, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/structured.py", line 93, in _run
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 58, in group_entries_by_domain
+    return group_by_domain(entries)
+           ^^^^^^^^^^^^^^^
+NameError: name 'group_by_domain' is not defined
 ```

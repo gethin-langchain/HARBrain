@@ -7,7 +7,7 @@ from harbrain.graph import (
 
 def test_harbrain_graph():
     # Step 1: minimal initial state
-    state = {"har_path": "dataset/sample3.har"}
+    state = {"har_path": "dataset/sample4.har"}
 
     # Step 2: load HAR
     result = load_har_node(state)

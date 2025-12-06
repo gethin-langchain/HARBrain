@@ -8,7 +8,7 @@ import random
 from datetime import datetime, timedelta
 
 # Path to save the HAR file - Change the file name as needed
-output_path = "dataset/sample3.har"
+output_path = "dataset/sample4.har"
 
 # Sample fake domains and example endpoints
 domains = ["api.example.com", "cdn.example.com", "static.example.com"]
@@ -21,7 +21,7 @@ endpoints = {
 # HTTP methods and status codes
 # To increase the chances of successful requests more 200 status codes are included in here
 methods = ["GET", "POST"]
-status_codes = [200, 200, 200, 401, 404, 500, 503, 504]  
+status_codes = [200, 200, 200, 200, 401, 401, 403, 404, 500, 500, 503, 504]  
 
 # This functions will generate timings based on total time
 # But the timings are split into different real word phases like blocked, dns, connect, send, wait, receive
@@ -50,7 +50,7 @@ entries = []
 start_time = datetime(2025, 12, 6, 10, 0, 0)
 # Now the total entries can be specified below to generate HAR entries
 # Using the loop to generate each request data randomised
-for i in range(20):
+for i in range(50):
     domain = random.choice(domains)
     path = random.choice(endpoints[domain])
     method = random.choices(methods, weights=[0.7, 0.3])[0]

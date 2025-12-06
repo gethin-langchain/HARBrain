@@ -7,7 +7,8 @@ from harbrain.analysis import (
     backend_latency_stats,
     slow_requests,
     error_rate,
-    # Leaving the group by endpoint and domain functions out of this graph for now to simplify and focus on core analysis
+    group_by_domain,
+    group_by_endpoint,
 )
 
 # Imports the tool decorator from langchain.tools to make functions available as tools in LangChain
@@ -42,6 +43,28 @@ def compute_slow_requests(entries: list):
 def compute_error_rate(entries: list):
     return error_rate(entries)
 
+
+# Makes this function available as a tool in LangChain and enables tracing in LangSmith
+@tool(description="Extracts the slow requests from the HAR entries based on a threshold")
+@traceable
+# Function that extracts any slow requests that are higher that the threshold
+def compute_slow_requests(entries: list):
+    return slow_requests(entries)
+
+# Makes this function available as a tool in LangChain and enables tracing in LangSmith
+@tool(description="Groups HAR entries by domain")
+@traceable
+# Function that groups the entries by domain
+def compute_group_entries_by_domain(entries: list):
+    return group_by_domain(entries)
+
+# Makes this function available as a tool in LangChain and enables tracing in LangSmith
+@tool(description="Groups HAR entries by endpoint")
+@traceable
+# Function that groups the entries by endpoint
+def compute_group_entries_by_endpoint(entries: list):
+    return group_by_endpoint(entries)
+
 # Enables tracing for the following functions in LangSmith
 @traceable
 # Function to load the HAR file from the specified path
@@ -65,6 +88,8 @@ def analysis_node(state: dict):
         "latency": compute_latency.invoke({"entries": entries}),
         "slow_requests": compute_slow_requests.invoke({"entries": entries}),
         "errors": compute_error_rate.invoke({"entries": entries}),
+        "by_domain": compute_group_entries_by_domain.invoke({"entries": entries}),
+        "by_endpoint": compute_group_entries_by_endpoint.invoke({"entries": entries}),
     }
     return {"analysis": results}
 
@@ -78,6 +103,10 @@ def summary_node(state: dict):
         f"- Requests: {a['latency']['total_requests']}\n"
         f"- Avg Latency: {a['latency']['avg_time_ms']} ms\n"
         f"- Error Count: {a['errors']['error_count']}\n"
+        f"- Error Rate: {a['errors']['error_rate']*100:.2f}%\n"
+        f"- Slow Requests (>300ms): {len(a['slow_requests'])}\n"
+        f"- Domains: {len(a['by_domain'])}\n"
+        f"- Endpoints: {len(a['by_endpoint'])}\n"
     )
     return {"summary": summary}
 
