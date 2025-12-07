@@ -309,7 +309,7 @@ README.MD was not formatted correctly and image links were incorrect.
         return {"llm_summary": result.content, "analysis": state["analysis"]}
         ```
     - Langgraph UI Error:  
-    ![alt text](https://raw.githubusercontent.com/gdibz/HARBrain/main/images/llm_summary_error.png)
+    ![alt text](images/llm_summary_error.png)
 
 
 9. Ran into an issue with the data not being passed through to LLM where analysis was always null, after looking into the HARGraph Raw Input I saw that i typod the value "analsysis".  
@@ -319,7 +319,7 @@ README.MD was not formatted correctly and image links were incorrect.
     llm_summary: "Error: Missing analysis or summary data"
     ```
     Langgraph UI:  
-    ![alt text](https://raw.githubusercontent.com/gdibz/HARBrain/main/images/typo_analysis.png)
+    ![alt text](images/typo_analysis.png)
     Problem code in graph.py:
     ```
     return {"summary": summary, "analsysis": state["analysis"]}
