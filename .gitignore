@@ -2,3 +2,4 @@
 harbrain/__pycache__/
 .env
 /.langgraph_api/
+.DS_Store

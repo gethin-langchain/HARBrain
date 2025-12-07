@@ -20,6 +20,9 @@ from langsmith import traceable
 # Import the StateGraph class from langgraph which defines the structure of the graph nodes, edges and name
 from langgraph.graph import StateGraph, START, END
 
+# Import the llm_summary_node function from llm.py to use as a node in the graph
+from harbrain.llm import llm_summary_node
+
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
 @tool
 @traceable
@@ -42,14 +45,6 @@ def compute_slow_requests(entries: list):
 # Function that calculates the error rate in the HAR requests
 def compute_error_rate(entries: list):
     return error_rate(entries)
-
-
-# Makes this function available as a tool in LangChain and enables tracing in LangSmith
-@tool(description="Extracts the slow requests from the HAR entries based on a threshold")
-@traceable
-# Function that extracts any slow requests that are higher that the threshold
-def compute_slow_requests(entries: list):
-    return slow_requests(entries)
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
 @tool(description="Groups HAR entries by domain")
@@ -108,7 +103,7 @@ def summary_node(state: dict):
         f"- Domains: {len(a['by_domain'])}\n"
         f"- Endpoints: {len(a['by_endpoint'])}\n"
     )
-    return {"summary": summary}
+    return {"summary": summary, "analysis": state["analysis"]}
 
 # Define the nodes, edges and name of the graph to display in langgraph UI
 # Using StateGraph to build the graph correctly
@@ -120,12 +115,16 @@ builder.add_node("extract_entries", extract_entries_node)
 builder.add_node("analysis", analysis_node)
 builder.add_node("summary", summary_node)
 
+# Adding the LLM summary node from llm.py
+builder.add_node("llm_summary", llm_summary_node)
+
 # Adding each of the edges this defines the flow of the graph
 builder.add_edge(START, "load_har")
 builder.add_edge("load_har", "extract_entries")
 builder.add_edge("extract_entries", "analysis")
 builder.add_edge("analysis", "summary")
-builder.add_edge("summary", END)
+builder.add_edge("summary", "llm_summary")
+builder.add_edge("llm_summary", END)
 
 # This how what is referred to in the langgraph.json to load the graph
 # It will compile the graph using the defined nodes and edges above

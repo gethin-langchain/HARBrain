@@ -8,7 +8,7 @@ import random
 from datetime import datetime, timedelta
 
 # Path to save the HAR file - Change the file name as needed
-output_path = "dataset/sample4.har"
+output_path = "dataset/sample5.har"
 
 # Sample fake domains and example endpoints
 domains = ["api.example.com", "cdn.example.com", "static.example.com"]
@@ -50,7 +50,7 @@ entries = []
 start_time = datetime(2025, 12, 6, 10, 0, 0)
 # Now the total entries can be specified below to generate HAR entries
 # Using the loop to generate each request data randomised
-for i in range(50):
+for i in range(200):
     domain = random.choice(domains)
     path = random.choice(endpoints[domain])
     method = random.choices(methods, weights=[0.7, 0.3])[0]

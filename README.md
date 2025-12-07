@@ -47,6 +47,13 @@ harbrain/graph.py - Added the missing functions the group by endpoint and domain
 dataset/sample4.har - Larger dataset created up to 50 network requests to test
 tests/generate_har.py - Changed file name to Sample4 and created 50 requests.
 
+## Stage 5: Add the llm.py script to contain the function to send to OpenAI, test_llm.py to verify the LLM is working, and finally add the LLM to the Langgraph display
+harbrain/graph.py - Added the LLM summary to Langgraph builder
+harbrain/llm.py - This contains the function to send the data to the OpenAI LLM as a network engineer
+tests/test_llm.py - This tests the llm.py script to validate that it was created correctly and to verify that the response and handling is correct
+.gitignore - Updated to add the .DS_Store value to prevent an accidental commit.
+images/llm_summary_error.png - To show the error that I was facing at the time switching laptop
+
 # Installing and getting langgraph working
 1. Need to install python packages langgraph and langgraph-cli[inmem]
 
@@ -252,3 +259,67 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^
 NameError: name 'group_by_domain' is not defined
 ```
+
+7. Existing process running for the Langgraph due to the process not getting terminated
+    - Fix by finding the running process and killing
+    ```
+    lsof -i :2024 | grep -i Python
+    COMMAND     PID          USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+    Python    40904 gethin.dibben    4u  IPv4 0x98eaa6e661d7c6fe      0t0  TCP localhost:xinuexpansion4 (LISTEN)
+    Python    40906 gethin.dibben    4u  IPv4 0x98eaa6e661d7c6fe      0t0  TCP localhost:xinuexpansion4 (LISTEN)
+
+    kill -9 40904 40906
+    [1]  + killed     langgraph dev --no-browser
+    ```
+    - Error 
+    ```
+    langgraph dev --no-browser
+    INFO:langgraph_api.cli:
+
+            Welcome to
+
+    ╦  ┌─┐┌┐┌┌─┐╔═╗┬─┐┌─┐┌─┐┬ ┬
+    ║  ├─┤││││ ┬║ ╦├┬┘├─┤├─┘├─┤
+    ╩═╝┴ ┴┘└┘└─┘╚═╝┴└─┴ ┴┴  ┴ ┴
+
+    - 🚀 API: http://127.0.0.1:2024
+    - 🎨 Studio UI: https://eu.smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+    - 📚 API Docs: http://127.0.0.1:2024/docs
+
+    This in-memory server is designed for development and testing.
+    For production use, please use LangSmith Deployment.
+
+
+    2025-12-07T09:03:30.624180Z [error    ] [Errno 48] Address already in use [uvicorn.error] api_variant=local_dev langgraph_api_version=0.5.32 thread_name=MainThread
+    ```
+
+8. After trying to run a test run of the implementation of llm.py in langgraph
+    - To fix this I had to pass the analysis state values back because the state was getting overwritten and was only returning the llm_summary and the value was then getting overwritten
+    From this:
+    ```
+    return {"llm_summary": result.content}
+    ```
+    To this
+    ```
+    return {"llm_summary": result.content, "analysis": state["analysis"]}
+    ```
+    - Error:
+    ![alt text](https://github.com/gdibz/HARBrain/images/llm_summary_error.png)
+
+9. Ran into an issue with the data not being passed through to LLM where analysis was always null, after looking into the HARGraph Raw Input I saw that i typod the value "analsysis" 
+    Raw Output:
+    ```
+    analysis: null
+    llm_summary: "Error: Missing analysis or summary data"
+    ```
+    Langgraph UI:
+    ![alt text](https://github.com/gdibz/HARBrain/images/typo_analysis.png)
+    Problem code in graph.py:
+    ```
+    return {"summary": summary, "analsysis": state["analysis"]}
+    ```
+    Corrected code in graph.py
+    ```
+    return {"summary": summary, "analysis": state["analysis"]}
+    ```
+    
