@@ -18,110 +18,115 @@ export PYTHONPATH=$(pwd)
 ```
 
 ## Stage 1: Build basic HAR file handling and data extractor
-harbrain/utils.py - Contains the functions to load and handle the HAR files passed in for analyis
-tests/test_utils.py - This tests the utils.py to ensure the file handling and extractor was working
-dataset/sample1.har - This is sample data that was passed to verify the extraction of the relevant data was working.
+- harbrain/utils.py - Contains the functions to load and handle the HAR files passed in for analyis.  
+- tests/test_utils.py - This tests the utils.py to ensure the file handling and extractor was working.  
+- dataset/sample1.har - This is sample data that was passed to verify the extraction of the relevant data was working.
 
 ## Stage 2: Add functions to manipulate and parse the HAR data into meaningful statistics 
-harbrain/analysis.py - Contains the functions to identify latency statistices, calculate error rates, identify any slow requests, group the different requests by domain and by endpoint
-tests/test_analyis.py - This tests the analysis.py functions that was created to verify that they are handling the data correctly.
-dataset/sample2.har - This is the sample data that was passed to verify if the analysis functions worked and caluclated correctly.
+- harbrain/analysis.py - Contains the functions to identify latency statistices, calculate error rates, identify any slow requests, group the different requests by domain and by endpoint
+- tests/test_analyis.py - This tests the analysis.py functions that was created to verify that they are handling the data correctly.
+- dataset/sample2.har - This is the sample data that was passed to verify if the analysis functions worked and caluclated correctly.
 
 ## Stage 3: Added requirements file to prepare for the required packages needed, added graph to outline the nodes and edges, gitignore to avoid unwanted files
 ```
 pip install -r requirements
 ```
-requirements.txt - Install Langchain to build the LLM, Langsmith to evaluate the LLM, openai to access the gpt-4o-mini LLM, python-dev loads .env file, langraph (See below), langgraph-cli[inmem] this is used to display the langgraph locally in UI
-**Note: Langgraph helps split up the process into multi-step processes to track - Node (each step in a process), Edge (how data moves between process to process), State (data that moves between nodes)** 
-harbrain/graph.py - Splits the processes into nodes to be able to track each step of the processes individually
-tests/test_graph.py - This tests the graph.py to validate that it was created correctly and to verify that they are handling the data correctly.
-dataset/sample3.har - This is the sample data that was passed to verify if the graph functions worked and caluclated correctly.
+- requirements.txt - Install Langchain to build the LLM, Langsmith to evaluate the LLM, openai to access the gpt-4o-mini LLM, python-dev loads .env file, langraph (See below), langgraph-cli[inmem] this is used to display the langgraph locally in UI  
+    - **Note: Langgraph helps split up the process into multi-step processes to track - Node (each step in a process), Edge (how data moves between process to process), State (data that moves between nodes)** 
+- harbrain/graph.py - Splits the processes into nodes to be able to track each step of the processes individually
+- tests/test_graph.py - This tests the graph.py to validate that it was created correctly and to verify that they are handling the data correctly.
+- dataset/sample3.har - This is the sample data that was passed to verify if the graph functions worked and caluclated correctly.
 __init__.py - Adding this just to conform with the "norm" package of python to and to avoid compatibility issues
-.gitignore - Added to prevent any unwanted directories/files from being pushed i.e. venv, pycache
-.env - This stores my apikeys (This is not being pushed but im documenting the process to remember)
-**Todo: Reminder to add the group by functions in for Stage 4**
+- .gitignore - Added to prevent any unwanted directories/files from being pushed i.e. venv, pycache
+- .env - This stores my apikeys (This is not being pushed but im documenting the process to remember)
+- **To Do: Reminder to add the group by functions in for Stage 4**
 
 ## Stage 4: Adding the example .env file to document, adding more changes to README, and adding the missing group by endpoint/domain functions from the graph.py file, added a newer larger dataset called
-.env.example - This outlines the API keys and environment variables for OpenAI and Langsmith
-harbrain/graph.py - Added the missing functions the group by endpoint and domain and then updated the analysis and summary function nodes to include the group by
-dataset/sample4.har - Larger dataset created up to 50 network requests to test
-tests/generate_har.py - Changed file name to Sample4 and created 50 requests.
+- .env.example - This outlines the API keys and environment variables for OpenAI and Langsmith
+- harbrain/graph.py - Added the missing functions the group by endpoint and domain and then updated the analysis and summary function nodes to include the group by
+- dataset/sample4.har - Larger dataset created up to 50 network requests to test
+- tests/generate_har.py - Changed file name to Sample4 and created 50 requests.
 
 ## Stage 5: Add the llm.py script to contain the function to send to OpenAI, test_llm.py to verify the LLM is working, and finally add the LLM to the Langgraph display
-harbrain/graph.py - Added the LLM summary to Langgraph builder
-harbrain/llm.py - This contains the function to send the data to the OpenAI LLM as a network engineer
-tests/test_llm.py - This tests the llm.py script to validate that it was created correctly and to verify that the response and handling is correct
-.gitignore - Updated to add the .DS_Store value to prevent an accidental commit.
+- harbrain/graph.py - Added the LLM summary to Langgraph builder
+- harbrain/llm.py - This contains the function to send the data to the OpenAI LLM as a network engineer
+- tests/test_llm.py - This tests the llm.py script to validate that it was created correctly and to verify that the response and handling is correct
+- .gitignore - Updated to add the .DS_Store value to prevent an accidental commit.
 images/llm_summary_error.png - To show the error that I was facing at the time switching laptop
+
+## Stage 6: Cleanup README and correct links 
+README.MD was not formatted correctly and image links were incorrect.
 
 # Installing and getting langgraph working
 1. Need to install python packages langgraph and langgraph-cli[inmem]
 
 2. Then in the graph.py need to import the modules required for langgraph
-```
-from langgraph.graph import StateGraph, START, END
-```
+    ```
+    from langgraph.graph import StateGraph, START, END
+    ```
 
 3. Then we need to define the nodes and outline the different nodes, edges and the name of the graph that is referenced in the langgraph.json - example of adding a node and edge to the builder:
     - Note: the Start and End defines how the data moves (edge)
-```
-builder = StateGraph(dict)
+    ```
+    builder = StateGraph(dict)
 
-builder.add_node("load_har", load_har_node)
+    builder.add_node("load_har", load_har_node)
 
-builder.add_edge(START, "load_har")
-builder.add_edge("load_har", "summary")
-builder.add_edge("summary", END)
+    builder.add_edge(START, "load_har")
+    builder.add_edge("load_har", "summary")
+    builder.add_edge("summary", END)
 
-harbrain_graph = builder.compile()
-``` 
+    harbrain_graph = builder.compile()
+    ``` 
 
  4. Then we will need to run the below command (Passing the --no-browser to prevent a tab opening each time it runs)
-``` 
- langgraph dev --no-browser
-``` 
+    ``` 
+    langgraph dev --no-browser
+    ``` 
 
 5. Navigate to the URL:
-``` 
-https://eu.smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
-``` 
+    ``` 
+    https://eu.smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+    ``` 
 
-6. Next we are going to specify the input data into langgraph
-{
-    "har_path": "/Users/gethin.dibben/HARBrain/dataset/sample3.har"
-}
+6. Next we are going to specify the input data into langgraph  
+    ``` 
+    {
+        "har_path": "/Users/gethin.dibben/HARBrain/dataset/sample3.har"
+    }
+    ``` 
 
 # Issues faced throughout this build
 1. During the build of the code - I specified the functions to use the @tool but I forgot the requirement to specify the docstring so I identified 2 different ways to specify
     1. use the in function doctstring """ """
     2. use the @tool(description="") to specify
-```
-HARBrain % python3  tests/test_graph.py   
-Traceback (most recent call last):
-  File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 1, in <module>
-    from harbrain.graph import (
-    ...<4 lines>...
-    )
-  File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 20, in <module>
-    @tool
-     ^^^^
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/convert.py", line 339, in tool
-    return _create_tool_factory(name_or_callable.__name__)(name_or_callable)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/convert.py", line 284, in _tool_factory
-    return StructuredTool.from_function(
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        func,
-        ^^^^^
-    ...<8 lines>...
-        error_on_invalid_docstring=error_on_invalid_docstring,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/structured.py", line 228, in from_function
-    raise ValueError(msg)
-ValueError: Function must have a docstring if description not provided.
-```
+    ```
+    HARBrain % python3  tests/test_graph.py   
+    Traceback (most recent call last):
+    File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 1, in <module>
+        from harbrain.graph import (
+        ...<4 lines>...
+        )
+    File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 20, in <module>
+        @tool
+        ^^^^
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/convert.py", line 339, in tool
+        return _create_tool_factory(name_or_callable.__name__)(name_or_callable)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/convert.py", line 284, in _tool_factory
+        return StructuredTool.from_function(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+            func,
+            ^^^^^
+        ...<8 lines>...
+            error_on_invalid_docstring=error_on_invalid_docstring,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/structured.py", line 228, in from_function
+        raise ValueError(msg)
+    ValueError: Function must have a docstring if description not provided.
+    ```
 
 2. Passed through the extracted output incorrectly a raw list to the .invoke() which was wrong and after scanning and reasearch found that I was not matching the parameters the function was expecting entries: list
     - Fixed Code Snippet:
@@ -222,43 +227,43 @@ ValueError: Function must have a docstring if description not provided.
         ```
 
 5. When navigating to the URL permission errors there was an error with permissions to access local network in browser
-```
-https://eu.smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
-```
-Error Message:
-```
-Failed to initialize Studio
-Please verify if the API server is running or accessible from the browser.
+    ```
+    https://eu.smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+    ```
+    Error Message:
+    ```
+    Failed to initialize Studio
+    Please verify if the API server is running or accessible from the browser.
 
-TypeError: Failed to fetch
-```
+    TypeError: Failed to fetch
+    ```
 
 6. Missing import domain and endpoint function
-``` 
-Traceback (most recent call last):
-  File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 41, in <module>
-    test_harbrain_graph()
-    ~~~~~~~~~~~~~~~~~~~^^
-  File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 23, in test_harbrain_graph
-    result = analysis_node(state)
-  File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 90, in analysis_node
-    "by_domain": group_entries_by_domain.invoke({"entries": entries}),
-                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 605, in invoke
-    return self.run(tool_input, **kwargs)
-           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 931, in run
-    raise error_to_raise
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 897, in run
-    response = context.run(self._run, *tool_args, **tool_kwargs)
-  File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/structured.py", line 93, in _run
-    return self.func(*args, **kwargs)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 58, in group_entries_by_domain
-    return group_by_domain(entries)
-           ^^^^^^^^^^^^^^^
-NameError: name 'group_by_domain' is not defined
-```
+    ``` 
+    Traceback (most recent call last):
+    File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 41, in <module>
+        test_harbrain_graph()
+        ~~~~~~~~~~~~~~~~~~~^^
+    File "/Users/gethin.dibben/HARBrain/tests/test_graph.py", line 23, in test_harbrain_graph
+        result = analysis_node(state)
+    File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 90, in analysis_node
+        "by_domain": group_entries_by_domain.invoke({"entries": entries}),
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 605, in invoke
+        return self.run(tool_input, **kwargs)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 931, in run
+        raise error_to_raise
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/base.py", line 897, in run
+        response = context.run(self._run, *tool_args, **tool_kwargs)
+    File "/Users/gethin.dibben/HARBrain/venv/lib/python3.13/site-packages/langchain_core/tools/structured.py", line 93, in _run
+        return self.func(*args, **kwargs)
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^
+    File "/Users/gethin.dibben/HARBrain/harbrain/graph.py", line 58, in group_entries_by_domain
+        return group_by_domain(entries)
+            ^^^^^^^^^^^^^^^
+    NameError: name 'group_by_domain' is not defined
+    ```
 
 7. Existing process running for the Langgraph due to the process not getting terminated
     - Fix by finding the running process and killing
@@ -294,26 +299,27 @@ NameError: name 'group_by_domain' is not defined
     ```
 
 8. After trying to run a test run of the implementation of llm.py in langgraph
-    - To fix this I had to pass the analysis state values back because the state was getting overwritten and was only returning the llm_summary and the value was then getting overwritten
+    - To fix this I had to pass the analysis state values back because the state was getting overwritten and was only returning the llm_summary and the value was then getting overwritten.  
     From this:
-    ```
-    return {"llm_summary": result.content}
-    ```
-    To this
-    ```
-    return {"llm_summary": result.content, "analysis": state["analysis"]}
-    ```
-    - Error:
-    ![alt text](https://github.com/gdibz/HARBrain/images/llm_summary_error.png)
+        ```
+        return {"llm_summary": result.content}
+        ```
+        To this
+        ```
+        return {"llm_summary": result.content, "analysis": state["analysis"]}
+        ```
+    - Langgraph UI Error:  
+    ![alt text](https://raw.githubusercontent.com/gdibz/HARBrain/main/images/llm_summary_error.png)
 
-9. Ran into an issue with the data not being passed through to LLM where analysis was always null, after looking into the HARGraph Raw Input I saw that i typod the value "analsysis" 
+
+9. Ran into an issue with the data not being passed through to LLM where analysis was always null, after looking into the HARGraph Raw Input I saw that i typod the value "analsysis".  
     Raw Output:
     ```
     analysis: null
     llm_summary: "Error: Missing analysis or summary data"
     ```
-    Langgraph UI:
-    ![alt text](https://github.com/gdibz/HARBrain/images/typo_analysis.png)
+    Langgraph UI:  
+    ![alt text](https://raw.githubusercontent.com/gdibz/HARBrain/main/images/typo_analysis.png)
     Problem code in graph.py:
     ```
     return {"summary": summary, "analsysis": state["analysis"]}
@@ -323,3 +329,4 @@ NameError: name 'group_by_domain' is not defined
     return {"summary": summary, "analysis": state["analysis"]}
     ```
     
+
