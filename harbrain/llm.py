@@ -23,17 +23,17 @@ def llm_summary_node(state: dict):
     # Prompt sent to the model - This prompt instructs the model to generate a detailed and structured report 
     # Based on the provided HAR analysis and summary and specifies restrictions mitigating hallucinated data
     prompt = (
-        "You are an expert network performance engineer.\n Your task is to analyze the following HAR analysis results and the basic summary provided.\n"
-        "Write a highly readable, clear, concise explanation of these HAR results.\n\n"
-        "=== Raw Computed Analysis ===\n"
-        f"{analysis}\n\n"
-        "=== Basic Summary ===\n"
-        f"{summary_text}\n\n"
+        "You are an expert network performance engineer. Your task is to analyze the following HAR analysis results and the basic summary provided.\n"
+        "Write a highly readable, clear, concise explanation of these HAR results."
+        "Raw Computed Analysis"
+        f"{analysis}"
+        "Basic Summary"
+        f"{summary_text}"
         "You MUST include key metrics such as average latency, error rates, and throughput."
         "You MUST highlight any significant issues or anomalies found in the data."
         "You MUST provide actionable recommendations for improving network performance based on the analysis."
         "You MUST NOT generate any fictional data."
-        "Now produce a clean, structured natural-language report:"
+        "Now produce a clean, structured natural-language report using the above information"
     )
 
     # Call the OpenAI model with the constructed prompt to generate the output

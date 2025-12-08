@@ -1,0 +1,3 @@
+{"input": {"har_path": "dataset/sample3.har"}, "expected": {"contains": ["Requests:", "Avg Latency", "Error Count", "Slow Requests"]}}
+{"input": {"har_path": "dataset/sample3.har"}, "expected": {"contains": ["api.example.com", "cdn.example.com", "static.example.com"]}}
+{"input": {"har_path": "dataset/sample3.har"}, "expected": {"contains": ["Error Rate", "%"]}}

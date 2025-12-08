@@ -1,0 +1,23 @@
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Total Requests", "Average Latency", "Error Count", "Slow Requests", "High Latency Requests", "Error Rate"], "exclude": ["404 Not Found", "500 Internal Server Error"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["api.example.com", "cdn.example.com", "static.example.com"], "exclude": ["unwanted.example.com", "malicious.example.com"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Content-Type: application/json", "Cache-Control", "X-Rate-Limit"], "exclude": ["X-Content-Type-Options: nosniff", "Server: Apache"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by Method", "GET", "POST", "PUT", "DELETE"], "exclude": ["HEAD", "OPTIONS"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests with status 200", "Successful Requests"], "exclude": ["Requests with status 500", "Requests with status 404"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Average Response Time", "Max Response Time", "Min Response Time"], "exclude": ["Invalid Request", "Timeout"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Total Request Count", "Domain Requests Breakdown", "Latency Distribution"], "exclude": ["Unreachable Domains", "Unknown Latency"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Slowest Requests", "Longest Latency Requests", "Requests Exceeding Threshold"], "exclude": ["Requests under 100ms", "Requests under 50ms"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Top 3 domains with most requests", "Top 3 slowest endpoints"], "exclude": ["Unimportant Domains", "Inactive Endpoints"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests with missing headers", "Requests with incomplete data"], "exclude": ["Requests with full headers"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Error Rate by Status Code", "Requests Failing Due to Timeout"], "exclude": ["Requests with non-error status codes"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Average Requests Per Domain", "Error Rate by Domain", "Total Requests Per Endpoint"], "exclude": ["Domains with no requests", "Inactive endpoints"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by Response Size", "Large Payload Requests", "Requests with > 1MB response size"], "exclude": ["Requests with small payloads", "Requests with under 10KB response"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Top 5 slowest requests", "Top 5 endpoints with longest latency"], "exclude": ["Top 5 fast requests", "Top 5 fastest endpoints"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests with errors in response headers", "Requests with mismatched status code and response"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests with multiple redirects", "Requests that failed to redirect"], "exclude": ["Requests without redirects"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests with non-200 status codes", "Requests with 503 Service Unavailable"], "exclude": ["Successful requests"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by content type", "Requests with images", "Requests with CSS", "Requests with JavaScript"], "exclude": ["Requests with unsupported content types"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Most frequently accessed domains", "Requests per second"], "exclude": ["Inactive domains"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by cache status", "Cache Hits", "Cache Misses"], "exclude": ["Requests without cache headers"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Error Rate per Endpoint", "Requests failing at endpoint", "Top Error Endpoints"], "exclude": ["Endpoints with no errors"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by referrer", "Requests with valid referrer", "Requests with empty referrer"], "exclude": ["Requests with non-standard referrer"]}}
+{"input": {"har_path": "dataset/sample5.har"}, "expected": {"contains": ["Requests by response time percentile", "90th Percentile Response Time", "95th Percentile Response Time"], "exclude": ["Requests below 10th percentile"]}}

@@ -52,10 +52,28 @@ __init__.py - Adding this just to conform with the "norm" package of python to a
 - harbrain/llm.py - This contains the function to send the data to the OpenAI LLM as a network engineer
 - tests/test_llm.py - This tests the llm.py script to validate that it was created correctly and to verify that the response and handling is correct
 - .gitignore - Updated to add the .DS_Store value to prevent an accidental commit.
-images/llm_summary_error.png - To show the error that I was facing at the time switching laptop
+- images/llm_summary_error.png - To show the error that I was facing at the time switching laptop
+- images/typo_analyis.py - To show the error I was facing due to incorrect naming of variable
 
 ## Stage 6: Cleanup README and correct links 
 README.MD was not formatted correctly and image links were incorrect.
+
+## Stage 6.1: Cleanup README image links
+README.MD image links were still incorrect and needed corrections 
+
+## Stage 7: Added Friction log section to README, Understanding the langsmith UI and SDK evaluation and testing
+- images/select_interact.png - Shows that when I selected interact it caused confusion as I expected the turn that I chose to be selected
+- images/select_trace.png - Shows that it does not switch to the expected/original trace 
+- images/select_turn.png - Shows that I chose a turn before I switched to interace
+- images/random_jump_failure.png - There was UI issue where when i selected to rerun in trace it would jump me to the failed turn 
+- langsmith_dataset_testing/simple_test.jsonl - Contains a very basic test case to understand the structure of the file
+- langsmith_dataset_testing/basic_har_test.jsonl - This contains 3 inputs to point to sample3.har and then asks 3 generic questions
+- tests/create_basic_dataset.py - This script creates a basic dataset in the Langsmith UI using the SDK
+- tests/evalauate_basic_with_sdk.py - This script will validate the dataset exists and then extracts the required examples and runs the testing.
+- langsmith_dataset_testing/advanced_har_testing.jsonl - This contains 23 inputs and outputs that takes the sample5.har to test against
+- tests/create_advanced_dataset.py - This script creates the advanced dataset in the Langsmith UI using the SDK
+- tests/evaluate_advanced_with_sdk.py - This script will validate the dataset exists tand then extracts the required examples and runs the testing.
+    - ![alt text](images/harbrain_advance_eval.png)
 
 # Installing and getting langgraph working
 1. Need to install python packages langgraph and langgraph-cli[inmem]
@@ -96,7 +114,7 @@ README.MD was not formatted correctly and image links were incorrect.
     }
     ``` 
 
-# Issues faced throughout this build
+# Issues faced throughout this build code related building
 1. During the build of the code - I specified the functions to use the @tool but I forgot the requirement to specify the docstring so I identified 2 different ways to specify
     1. use the in function doctstring """ """
     2. use the @tool(description="") to specify
@@ -328,5 +346,21 @@ README.MD was not formatted correctly and image links were incorrect.
     ```
     return {"summary": summary, "analysis": state["analysis"]}
     ```
-    
 
+# Friction log
+1. During the Langgraph UI testing there was a UX issue that caused a bit of confusion with how the UI would not drop down (this was due to there being no data but it was misleading at first because it would show drop down but it does not actually dropdown anything) - Could be improved to either show a different colour i.e colour code the run time status (Green Completed, Red Failed, Orange/Yellow No Input Data)
+```
+{"LANGGRAPH_API_URL":"http://127.0.0.1:2024","LANGSMITH_ENDPOINT":"https://eu.api.smith.langchain.com","LANGSMITH_LANGGRAPH_API_VARIANT":"local_dev","LANGSMITH_PROJECT":"harbrain-evaluation","LANGSMITH_TRACING_V2":"true","assistant_id":"a4723748-820d-564d-b506-782d05a7949f","checkpoint_id":"1f0d34f2-c119-63ec-800c-0dd4ced5f625","created_by":"system","from_studio":true,"graph_id":"harbrain","langgraph_api_url":"http://127.0.0.1:2024","langgraph_api_version":"0.5.32","langgraph_host":"self-hosted","langgraph_plan":"developer","langgraph_request_id":"fc83d6db-66ff-4332-bf2e-b16752be69a2","langgraph_version":"1.0.4","ls_run_depth":0,"run_attempt":1,"run_id":"019af824-accc-7c31-877f-5c371503eaf2","thread_id":"754f5e4f-5eb1-4bff-a6b8-d10b13f1ee86","user_id":""}
+```
+
+2. During testing the langgraph UI there was an issue with rerunning the test data that each time it would jump to a differnt failure turn
+    - Unable to reproduce specific scenarios for this but if I was testing a failed case and selected the Trace it would always jump me to the same turn failure not the one I just ran
+    - ![alt text](images/typo_analysis.png)
+
+3. There was confusion caused that selecting a Turn and then selecting Interact it would not put you to the interaction that you would expect to see
+    - Select a Turn - In the screenshot I selected a turn that failed due to keyerror (Mentioned number 8)
+        - ![alt text](images/select_turn.png)
+    - Select Interact - In the screenshot I selected Interact and the following displayed I was expecting to see the information related to the turn I was selecting
+        - ![alt text](images/select_interact.png)
+    - Select back to Trace - now it jumps me back to turn 1 even though I was on turn 22 (I believe)
+        - ![alt text](images/select_trace.png)
