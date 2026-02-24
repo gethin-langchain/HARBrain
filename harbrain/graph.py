@@ -24,38 +24,42 @@ from langgraph.graph import StateGraph, START, END
 from harbrain.llm import llm_summary_node
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
-@tool
+# @traceable is outermost so LangSmith traces the full tool invocation
 @traceable
+@tool
 # Function that calculates the backend latency statistics
 def compute_latency(entries: list):
     """ Calculates the backend latency statistics for the given HAR entries"""
     return backend_latency_stats(entries)
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
-@tool(description="Extracts the slow requests from the HAR entries based on a threshold")
+# @traceable is outermost so LangSmith traces the full tool invocation
 @traceable
+@tool(description="Extracts the slow requests from the HAR entries based on a threshold")
 # Function that extracts any slow requests that are higher that the threshold
 def compute_slow_requests(entries: list):
     return slow_requests(entries)
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
-# Testing if the @tool description works or not https://docs.langchain.com/oss/python/langchain/tools
-@tool(description="Extracts the error rate statistics from the HAR entries")
+# @traceable is outermost so LangSmith traces the full tool invocation
 @traceable
+@tool(description="Extracts the error rate statistics from the HAR entries")
 # Function that calculates the error rate in the HAR requests
 def compute_error_rate(entries: list):
     return error_rate(entries)
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
-@tool(description="Groups HAR entries by domain")
+# @traceable is outermost so LangSmith traces the full tool invocation
 @traceable
+@tool(description="Groups HAR entries by domain")
 # Function that groups the entries by domain
 def compute_group_entries_by_domain(entries: list):
     return group_by_domain(entries)
 
 # Makes this function available as a tool in LangChain and enables tracing in LangSmith
-@tool(description="Groups HAR entries by endpoint")
+# @traceable is outermost so LangSmith traces the full tool invocation
 @traceable
+@tool(description="Groups HAR entries by endpoint")
 # Function that groups the entries by endpoint
 def compute_group_entries_by_endpoint(entries: list):
     return group_by_endpoint(entries)
